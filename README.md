@@ -1,10 +1,10 @@
 # Daybook
 
-[![Lint](https://github.com/AlexisRoe/task-manager-eink/actions/workflows/lint.yml/badge.svg)](https://github.com/AlexisRoe/task-manager-eink/actions/workflows/lint.yml)
-[![Test](https://github.com/AlexisRoe/task-manager-eink/actions/workflows/test.yml/badge.svg)](https://github.com/AlexisRoe/task-manager-eink/actions/workflows/test.yml)
-[![Build](https://github.com/AlexisRoe/task-manager-eink/actions/workflows/build.yml/badge.svg)](https://github.com/AlexisRoe/task-manager-eink/actions/workflows/build.yml)
-[![Security](https://github.com/AlexisRoe/task-manager-eink/actions/workflows/security.yml/badge.svg)](https://github.com/AlexisRoe/task-manager-eink/actions/workflows/security.yml)
-[![CodeQL](https://github.com/AlexisRoe/task-manager-eink/actions/workflows/codeql.yml/badge.svg)](https://github.com/AlexisRoe/task-manager-eink/actions/workflows/codeql.yml)
+[![Lint](https://github.com/AlexisRoe/e-ink-task-manager/actions/workflows/lint.yml/badge.svg)](https://github.com/AlexisRoe/e-ink-task-manager/actions/workflows/lint.yml)
+[![Test](https://github.com/AlexisRoe/e-ink-task-manager/actions/workflows/test.yml/badge.svg)](https://github.com/AlexisRoe/e-ink-task-manager/actions/workflows/test.yml)
+[![Build](https://github.com/AlexisRoe/e-ink-task-manager/actions/workflows/build.yml/badge.svg)](https://github.com/AlexisRoe/e-ink-task-manager/actions/workflows/build.yml)
+[![Security](https://github.com/AlexisRoe/e-ink-task-manager/actions/workflows/security.yml/badge.svg)](https://github.com/AlexisRoe/e-ink-task-manager/actions/workflows/security.yml)
+[![CodeQL](https://github.com/AlexisRoe/e-ink-task-manager/actions/workflows/codeql.yml/badge.svg)](https://github.com/AlexisRoe/e-ink-task-manager/actions/workflows/codeql.yml)
 
 **A calm, private day planner for e-ink tablets.**
 
@@ -56,8 +56,8 @@ This application was **reimplemented from a design prototype with security-by-de
 Requires Node.js as pinned in `.nvmrc` (24.17.0 or newer).
 
 ```sh
-git clone https://github.com/AlexisRoe/task-manager-eink.git
-cd task-manager-eink
+git clone https://github.com/AlexisRoe/e-ink-task-manager.git
+cd e-ink-task-manager
 nvm use        # picks the Node version from .nvmrc
 npm ci         # reproducible install from the lockfile
 npm run dev    # http://localhost:5173

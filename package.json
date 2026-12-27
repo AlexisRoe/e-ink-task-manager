@@ -1,6 +1,6 @@
 {
-  "name": "task-manager-eink",
-  "version": "1.6.0",
+  "name": "e-ink-task-manager",
+  "version": "1.6.1",
   "description": "a local-only small task manager for eink tablets",
   "keywords": [
     "react",
@@ -9,13 +9,13 @@
     "task-manager",
     "eink"
   ],
-  "homepage": "https://github.com/AlexisRoe/task-manager-eink#readme",
+  "homepage": "https://github.com/AlexisRoe/e-ink-task-manager#readme",
   "bugs": {
-    "url": "https://github.com/AlexisRoe/task-manager-eink/issues"
+    "url": "https://github.com/AlexisRoe/e-ink-task-manager/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/AlexisRoe/task-manager-eink.git"
+    "url": "git+https://github.com/AlexisRoe/e-ink-task-manager.git"
   },
   "license": "MIT",
   "author": "Alexis Roehrling",

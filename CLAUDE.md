@@ -3,6 +3,8 @@
 Guidance for Claude Code in this repository.
 
 ## Purpose
+Project and repository name: `e-ink-task-manager`; product name shown to users: "Daybook". The Cloudflare Worker keeps its old name `task-manager-eink` in `wrangler.jsonc`; never change it (ADR 0023).
+
 "Daybook" — a standalone-only PWA (landscape and portrait) task planner for e-ink tablets. All data is stored locally (IndexedDB); the app makes no network requests. Product overview: `README.md`; implementation roadmap: `PLAN.md`; design reference: `prototype/` and `screenshots/`.
 
 ## Commands

@@ -1,6 +1,6 @@
 {
-  "name": "task-manager-eink",
-  "short_name": "task-manager-eink",
+  "name": "e-ink-task-manager",
+  "short_name": "e-ink-task-manager",
   "description": "A Progressive Web App",
   "start_url": "/",
   "display": "standalone",
