@@ -5,7 +5,6 @@ import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
 import pkg from "./package.json" with { type: "json" };
-import { extractInlineFontsPlugin } from "./plugins/extract-inline-fonts.plugin.ts";
 
 /** Short commit hash of the build, or `unknown` when git is unavailable. */
 function gitCommit(): string {
@@ -26,7 +25,6 @@ export default defineConfig({
   },
   plugins: [
     react(),
-    extractInlineFontsPlugin(),
     VitePWA({
       registerType: "autoUpdate",
       injectRegister: false,

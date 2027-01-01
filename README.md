@@ -53,7 +53,7 @@ This application was **reimplemented from a design prototype with security-by-de
 
 ## Getting started
 
-Requires Node.js as pinned in `.nvmrc` (24.17.0 or newer).
+Requires Node.js as pinned in `.nvmrc` (26.15.1 or newer).
 
 ```sh
 git clone https://github.com/AlexisRoe/e-ink-task-manager.git
