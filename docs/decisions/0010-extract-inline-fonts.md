@@ -1,6 +1,6 @@
 # 0010. Extract the library's inline fonts at build time
 
-Date: 2026-11-19 · Status: accepted
+Date: 2026-11-19 · Status: superseded by ADR 0024
 
 ## Context
 `e-ink-ui-lib` ships its fonts as base64 `data:` URIs inside its CSS (3 MB). That would require `font-src data:` in the CSP and exceeds the service worker precache limit.

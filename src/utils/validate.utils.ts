@@ -35,8 +35,7 @@ export type TaskDraftErrors = Partial<Record<"title" | "start" | "notes", string
 
 /** Result of validating a draft: either a clean value or per-field errors. */
 export type TaskDraftResult =
-  | { ok: true; value: TaskInput; repeat: RepeatOption }
-  | { ok: false; errors: TaskDraftErrors };
+  { ok: true; value: TaskInput; repeat: RepeatOption } | { ok: false; errors: TaskDraftErrors };
 
 const isOneOf = <T extends readonly (string | number)[]>(
   list: T,
