@@ -47,4 +47,4 @@ Suffix states the purpose: `*.view.tsx`, `*.component.tsx`, `*.hook.ts`, `*.stor
 - Never commit secrets (`.env*`, `.dev.vars`, Cloudflare tokens).
 
 ## Git
-- Work on feature branches; `main` is deployed to Cloudflare by the manually started `deploy.yml` workflow; merging does not deploy (ADR 0021).
+- Work on feature branches; every push to `main` is deployed by the Cloudflare GitHub app, so merging goes live (ADR 0025).

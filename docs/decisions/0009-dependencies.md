@@ -9,4 +9,4 @@ CLAUDE.md requires every dependency to be justified.
 Runtime: `react`, `react-dom` (UI), `zustand` (state), `idb-keyval` (IndexedDB), `e-ink-ui-lib` (components). Dev: `typescript`, `vite`, `@vitejs/plugin-react`, `vite-plugin-pwa` (service worker and manifest), `vitest` with `@vitest/coverage-v8`, `jsdom`, `fake-indexeddb`, `@testing-library/*`, `@biomejs/biome`, and type packages. `npm audit` reports moderate findings in `glob`/`minimatch` inside `workbox-build` (build time only, not shipped); the CI gate fails on high severity or above.
 
 ## Consequences
-Re-evaluate when `vite-plugin-pwa` or `workbox-build` ships a fixed release. Deployment uses the pinned `cloudflare/wrangler-action`, so `wrangler` is not a dependency.
+Re-evaluate when `vite-plugin-pwa` or `workbox-build` ships a fixed release. Deployment runs through the Cloudflare GitHub app (ADR 0025), so `wrangler` is not a dependency.

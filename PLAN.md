@@ -118,7 +118,7 @@ Candidate workflow: same file layout as the lib (`<name>.component.tsx`, `.compo
 - Every action pinned to a full commit SHA; workflow-level `permissions: contents: read`; `actions/checkout` with `persist-credentials: false`.
 - `pr.yml` on PRs to `main`: lint, typecheck, test with coverage thresholds, build, `npm run security`, `actions/dependency-review-action`, gitleaks secret scan.
 - `codeql.yml`: JavaScript/TypeScript analysis on PR + weekly.
-- `deploy.yml` (last phase): on push to `main`, build + `wrangler deploy` in a protected `production` environment; `CLOUDFLARE_API_TOKEN` scoped to this project only.
+- Deployment: the Cloudflare GitHub app builds and deploys every push to `main` (ADR 0025).
 - Branch protection on `main` (required checks, reviews) is set up by the user; documented in README.
 - `SECURITY.md` with reporting policy and the threat model summary.
 
@@ -145,7 +145,7 @@ Candidate workflow: same file layout as the lib (`<name>.component.tsx`, `.compo
 7. **Week view.**
 8. **History view.**
 9. **PWA + headers:** manifest, SW, `_headers`, update prompt, offline check.
-10. **CI/CD:** lint.yml, test.yml, build.yml, security.yml, codeql.yml, dependabot.yml, deploy.yml (split from pr.yml, ADR 0022).
+10. **CI/CD:** lint.yml, test.yml, build.yml, security.yml, codeql.yml, dependabot.yml (split from pr.yml, ADR 0022); deployment through the Cloudflare GitHub app (ADR 0025).
 11. **Lib PRs:** move candidates to e-ink-ui-lib, release, swap imports, delete candidates. ✅ Done: lib 1.2.0, ADR 0013.
 
 ## 12. Verification

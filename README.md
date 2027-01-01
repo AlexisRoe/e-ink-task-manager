@@ -143,13 +143,13 @@ The original prototype loaded web fonts from Google, kept state in memory and ha
 | **Input handling** | Every user input is trimmed, validated and length-limited (task and habit titles 120, notes 1000 characters, `HH:MM` times, enumerated values). User text is only rendered as React text; `dangerouslySetInnerHTML`, `eval` and `new Function` are not used. IDs come from `crypto.randomUUID()`. |
 | **Dependencies** | Five runtime dependencies, exact versions pinned, lockfile committed, installs via `npm ci`, `ignore-scripts=true`, `engine-strict`. Each dependency is justified in an ADR. |
 | **Supply-chain checks** | `npm run security` runs `npm audit` (fails on high severity) and verifies registry signatures; Dependabot updates npm packages and GitHub Actions weekly, after a 7-day cooldown. |
-| **CI/CD** | GitHub Actions are pinned to commit SHAs with least-privilege `permissions` and no persisted checkout credentials. Each concern has its own workflow on every PR and on `main` ([ADR 0022](docs/decisions/0022-separate-ci-and-security-pipelines.md)): **Security** (dependency review, `npm audit` with signatures, gitleaks secret scanning, zizmor workflow audit; also weekly), **CodeQL**, **Lint**, **Test** and **Build**. Deployment (currently manual only) runs only from `main` in a protected `production` environment with a project-scoped token and without a dependency cache. |
+| **CI/CD** | GitHub Actions are pinned to commit SHAs with least-privilege `permissions` and no persisted checkout credentials. Each concern has its own workflow on every PR and on `main` ([ADR 0022](docs/decisions/0022-separate-ci-and-security-pipelines.md)): **Security** (dependency review, `npm audit` with signatures, gitleaks secret scanning, zizmor workflow audit; also weekly), **CodeQL**, **Lint**, **Test** and **Build**. Deployment runs through the Cloudflare GitHub app, so no Cloudflare token is stored in GitHub. |
 | **Quality gates** | `npm run check` (lint, strict TypeScript, tests with enforced coverage thresholds, build) must pass before any change is done. |
 | **Secrets** | `.env*`, `.dev.vars` and Cloudflare tokens are git-ignored and never committed. |
 
 ## Deployment
 
-Deployment is paused: `.github/workflows/deploy.yml` runs only when started manually (see [ADR 0021](docs/decisions/0021-pause-automatic-deploy.md)). It runs `npm run check`, then `wrangler deploy` (static assets from `dist/`, SPA fallback in `wrangler.jsonc`). It needs a `production` environment and a project-scoped `CLOUDFLARE_API_TOKEN` secret.
+Cloudflare deploys every push to `main` automatically through its GitHub app (Workers Builds, see [ADR 0025](docs/decisions/0025-deploy-through-cloudflare-app.md)). Merging a pull request therefore puts it live. The result shows up as the `Workers Builds: task-manager-eink` check on the commit. `wrangler.jsonc` defines the Worker (static assets from `dist/`, SPA fallback). No Cloudflare token is stored in GitHub.
 
 Set up branch protection on `main` yourself: require the checks of the Lint, Test, Build, Security and CodeQL workflows, require review, block force pushes.
 

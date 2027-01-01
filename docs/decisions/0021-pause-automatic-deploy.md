@@ -1,7 +1,7 @@
 # 0021 Pause automatic deployment
 
 ## Status
-Accepted. Changes the trigger described in the CI/CD section of `PLAN.md`.
+Superseded by ADR 0025. Changes the trigger described in the CI/CD section of `PLAN.md`.
 
 ## Context
 Merging to `main` used to deploy to Cloudflare automatically. Releases (version bump, tag, GitHub release) should no longer go live on their own.
