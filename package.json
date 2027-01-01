@@ -1,6 +1,6 @@
 {
   "name": "e-ink-task-manager",
-  "version": "1.7.0",
+  "version": "1.7.1",
   "description": "a local-only small task manager for eink tablets",
   "keywords": [
     "react",
