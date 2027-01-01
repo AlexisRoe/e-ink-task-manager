@@ -23,4 +23,4 @@ GitHub Actions are pinned to commit SHAs, run with least-privilege permissions a
 | Test | Vitest with coverage thresholds | Pull requests, pushes to `main` |
 | Build | Production build | Pull requests, pushes to `main` |
 
-The manual Deploy workflow runs `npm run check` again, without a dependency cache, in the protected `production` environment. GitHub secret scanning with push protection is enabled as well. `.github/CODEOWNERS` assigns every file to the maintainer.
+Cloudflare deploys `main` through its GitHub app, so no Cloudflare token is stored in GitHub (ADR 0025). GitHub secret scanning with push protection is enabled as well. `.github/CODEOWNERS` assigns every file to the maintainer.
